@@ -7,13 +7,18 @@ back to the [README](../README.md).
 3. click **Load unpacked** and pick the unzipped folder.
 4. open `dia://extensions/shortcuts`, find **Dia Command Palette**, click the shortcut field, and press ⌘T.
 5. in the dropdown next to that shortcut, change **In Dia** to **Global**.
+6. take ⌘T away from Dia's own New Tab:
+   1. go to the menu bar at the top left of your Mac and click **Dia**.
+   2. click **Settings**.
+   3. go to **Shortcuts**.
+   4. find **New Tab** and set its keyboard shortcut to anything other than ⌘T.
 
-steps 4 and 5 both matter. Chromium never hands ⌘T to an extension on its own, because it's the browser's New Tab shortcut, so you set it by hand once. and Dia uses ⌘T itself: left on **In Dia**, Dia's own shortcut wins and the palette never opens. **Global** is what lets the extension take it.
+steps 4, 5 and 6 all matter. Chromium never hands ⌘T to an extension on its own, because it's the browser's New Tab shortcut, so you set it by hand once. and Dia uses ⌘T itself: even with the extension's shortcut set to **Global**, Dia's own New Tab shortcut wins and the palette never opens until you move New Tab off ⌘T in Dia's settings.
+
+it doesn't matter what you move New Tab to, as long as it isn't ⌘T. i use ⌘⇧\ (the backslash key right below delete).
 
 > [!WARNING]
 > a global shortcut belongs to the whole system, not just Dia. while Dia is running, ⌘T can open the palette from other apps too, and those apps stop receiving ⌘T themselves (a new tab in your editor or terminal, for example). if that gets in your way, quit Dia when you're not using it, or pick a shortcut for the palette that nothing else needs.
-
-if you'd rather not go global, the alternative is to move Dia off ⌘T: open Dia's Settings → Keyboard Shortcuts, find the action that has ⌘T, and give it a different shortcut.
 
 the browser loads the extension from that folder every time it starts, so keep it somewhere it will stay. there are no automatic updates: to get a new version, download the zip again, replace the folder, and click reload on the extension's card.
 
