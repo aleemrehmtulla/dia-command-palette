@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dia Command Palette settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Dia Command Palette</h1>
+
+      <section class="everything">
+        <span class="setting__text">
+          <span class="setting__title">Turn on all</span>
+          <span class="setting__detail">
+            Switches on everything below: learning, web suggestions, and currency conversion. With web
+            suggestions on, what you type in the palette is sent to the suggestion provider as you type.
+          </span>
+        </span>
+        <button id="all" class="button" type="button">Turn on all</button>
+      </section>
+
+      <section>
+        <div class="setting">
+          <span class="setting__text">
+            <span class="setting__title">Appearance</span>
+            <span class="setting__detail">System follows your browser's light or dark mode.</span>
+          </span>
+          <fieldset id="theme" class="providers providers--inline" aria-label="Appearance">
+            <label><input type="radio" name="theme" value="system" />System</label>
+            <label><input type="radio" name="theme" value="light" />Light</label>
+            <label><input type="radio" name="theme" value="dark" />Dark</label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section>
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__title">Learn from what I pick</span>
+            <span class="setting__detail">
+              Remember what you typed and which result you chose, and put that result first once you've
+              chosen it a couple of times. This is kept in this browser only and is never sent anywhere.
+            </span>
+          </span>
+          <input id="learn" class="switch" type="checkbox" role="switch" />
+        </label>
+        <button id="forget" class="button" type="button">Forget what it has learned</button>
+      </section>
+
+      <section>
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__title">Web suggestions</span>
+            <span class="setting__detail">
+              Suggest searches you haven't made before. When this is on, what you type in the palette is sent
+              to the provider below as you type, without cookies. Sending stops once the text looks like a
+              web address, so the first letters of one, before the dot, can still go. When it's off, nothing
+              you type leaves your browser.
+            </span>
+          </span>
+          <input id="web-suggestions" class="switch" type="checkbox" role="switch" />
+        </label>
+
+        <fieldset id="provider" class="providers">
+          <legend>Provider</legend>
+        </fieldset>
+      </section>
+
+      <section>
+        <label class="setting">
+          <span class="setting__text">
+            <span class="setting__title">Currency conversion</span>
+            <span class="setting__detail">
+              Answer things like "100 usd to eur". When this is on, the palette downloads a table of exchange
+              rates about twice a day. What you type is never sent; the conversion itself happens in your
+              browser. Rates come from
+              <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">ExchangeRate-API</a>,
+              with <a href="https://frankfurter.dev" target="_blank" rel="noreferrer">Frankfurter</a> as a
+              backup, and are indicative, not live market prices.
+            </span>
+          </span>
+          <input id="currency-conversion" class="switch" type="checkbox" role="switch" />
+        </label>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+      <p class="disclaimer">An independent, unofficial project. Not made or endorsed by The Browser Company.</p>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

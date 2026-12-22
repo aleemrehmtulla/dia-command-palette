@@ -1,0 +1,18 @@
+{
+  "name": "dia-command-palette",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An unofficial Cmd+T command palette for Dia and other Chromium browsers: switch tabs, open sites, run commands, get answers.",
+  "license": "Unlicense",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node dev/serve.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "e2e": "node tests/e2e.mjs",
+    "poster": "node scripts/poster.mjs",
+    "package": "mkdir -p dist && rm -f dist/dia-command-palette.zip && cd extension && zip -qr ../dist/dia-command-palette.zip . -x '.*'"
+  }
+}

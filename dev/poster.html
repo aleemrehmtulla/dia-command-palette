@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Poster</title>
+    <!--
+      One image that shows what the palette does: four live copies of the real
+      palette document, each with a different query, laid out on a page.
+      `npm run poster` renders it to docs/poster.png.
+    -->
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1400px;
+        height: 788px;
+        margin: 0;
+        overflow: hidden;
+        background: #fff;
+        color: #101617;
+        color-scheme: light;
+        font: 400 15px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 660px 1fr;
+        column-gap: 64px;
+        height: 100%;
+        padding: 90px 72px 0;
+      }
+
+      .column {
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        height: 150px;
+      }
+
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 12px;
+        font-size: 40px;
+        font-weight: 400;
+        letter-spacing: -0.035em;
+      }
+
+      kbd {
+        display: inline-grid;
+        place-items: center;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 8px;
+        border: 1px solid rgba(16, 22, 23, 0.14);
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 0 rgba(16, 22, 23, 0.1);
+        font: inherit;
+        font-size: 21px;
+        letter-spacing: 0;
+      }
+
+      kbd + kbd {
+        margin-left: -8px;
+        margin-right: 4px;
+      }
+
+      header p {
+        max-width: 31em;
+        margin: 0;
+        color: rgba(16, 22, 23, 0.62);
+        font-size: 19px;
+        line-height: 1.45;
+      }
+
+      .label {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        height: 30px;
+        font-size: 15px;
+      }
+
+      .label b {
+        color: #003539;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .label span {
+        color: rgba(16, 22, 23, 0.5);
+      }
+
+      /* The shadow and corners are drawn here: a frame clips its own. */
+      .shot {
+        flex: none;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(16, 22, 23, 0.08), 0 6px 16px rgba(16, 22, 23, 0.06),
+          0 22px 60px rgba(16, 22, 23, 0.12);
+      }
+
+      .shot + .label {
+        margin-top: 26px;
+      }
+
+      iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        color-scheme: light;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="column">
+        <header>
+          <h1><kbd>⌘</kbd><kbd>T</kbd>dia command palette</h1>
+          <p>one shortcut to switch tabs, search, and get quick answers. an unofficial, open-source extension for Dia.</p>
+        </header>
+        <div class="label"><b>1</b>switch tabs <span>your open tabs, most recent first. ↓ and ↵, no mouse.</span></div>
+        <div class="shot" style="height: 428px" data-query="" data-footer></div>
+      </div>
+
+      <div class="column">
+        <div class="label"><b>2</b>search anything <span>tabs, history, bookmarks, the web</span></div>
+        <div class="shot" style="height: 272px" data-query="aleem"></div>
+        <div class="label"><b>3</b>instant answers <span>time zones, math, units, currency</span></div>
+        <div class="shot" style="height: 114px" data-query="toronto time to cape town time"></div>
+        <div class="shot" style="height: 114px; margin-top: 18px" data-query="5 × 15"></div>
+      </div>
+    </main>
+
+    <script>
+      // What the palettes below are given as open tabs and history. The first
+      // tab would also answer a search, so only the tab list is given it.
+      const TABS = [
+        ['May Inc. · GitHub', 'https://github.com/maydotinc'],
+        ['Inbox (12)', 'https://mail.google.com/mail/u/0/#inbox'],
+        ['BarberFlow', 'https://barberflow.com/'],
+        ['Crayo', 'https://crayo.ai/'],
+        ['Command palette – Figma', 'https://www.figma.com/design/abc/command-palette'],
+        ['S3 Viewer', 'http://localhost:3000/'],
+        ['Hacker News', 'https://news.ycombinator.com/'],
+      ];
+      window.__sample = (frame) => ({
+        tabs: frame.parentElement.dataset.query ? TABS.slice(1) : TABS,
+        history: [
+          ['Aleem Rehmtulla — Software Developer', 'https://aleemrehmtulla.com/', 60, 0, 20],
+          ['Aleem Rehmtulla (@aleemrehmtulla) / X', 'https://x.com/aleemrehmtulla', 12, 0],
+          ['aleemrehmtulla (Aleem Rehmtulla) · GitHub', 'https://github.com/aleemrehmtulla', 8, 1],
+          ['Crayo', 'https://crayo.ai/', 40, 1, 8],
+        ],
+      });
+
+      // The two rows that aren't the palette's own output: the history rows in
+      // the search panel are matched through profile pages (plain x.com and
+      // github.com have no "aleem" in them to match), and shown as the plain sites.
+      const PLAIN = { 'x.com/aleemrehmtulla': ['X', 'x.com'], 'github.com/aleemrehmtulla': ['GitHub', 'github.com'] };
+      const relabel = (doc) => {
+        for (const detail of doc.querySelectorAll('.row__detail')) {
+          const plain = PLAIN[detail.textContent];
+          if (!plain) continue;
+          detail.parentElement.querySelector('.row__title').textContent = plain[0];
+          detail.textContent = plain[1];
+        }
+      };
+
+      // Each shot is the palette document itself, restyled only so that it
+      // fills its frame instead of floating over a page.
+      const FILL = `
+        html, body { background: transparent !important; }
+        body { display: block !important; padding: 0 !important; animation: none !important; }
+        .panel { width: 100% !important; height: 100% !important; max-height: none !important;
+          border-radius: 0 !important; box-shadow: none !important; animation: none !important; }
+        .results { overflow: hidden !important; }
+      `;
+
+      for (const shot of document.querySelectorAll('.shot')) {
+        const frame = document.createElement('iframe');
+        frame.src = `/palette/index.html?mode=frame&from=1&theme=light&key=dev&q=${encodeURIComponent(shot.dataset.query)}`;
+        frame.addEventListener('load', () => {
+          const style = frame.contentDocument.createElement('style');
+          style.textContent = FILL + ('footer' in shot.dataset ? '' : '.footer { display: none !important; }');
+          frame.contentDocument.head.append(style);
+          if (shot.dataset.query === 'aleem') {
+            relabel(frame.contentDocument);
+            new MutationObserver(() => relabel(frame.contentDocument)).observe(frame.contentDocument.body, { childList: true, subtree: true });
+          }
+        });
+        shot.append(frame);
+      }
+    </script>
+  </body>
+</html>

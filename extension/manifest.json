@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Dia Command Palette",
+  "version": "1.0.0",
+  "minimum_chrome_version": "123",
+  "incognito": "not_allowed",
+  "homepage_url": "https://github.com/aleemrehmtulla/dia-command-palette",
+  "description": "An unofficial ⌘T command palette for Dia and other Chromium browsers: switch tabs, open a site, run a command, or search.",
+  "permissions": ["tabs", "scripting", "favicon", "history", "bookmarks", "sessions", "search", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://suggestqueries.google.com https://duckduckgo.com https://open.er-api.com https://api.frankfurter.dev; base-uri 'none'; form-action 'none'"
+  },
+  "background": { "service_worker": "background/service-worker.js", "type": "module" },
+  "options_ui": { "page": "options/index.html", "open_in_tab": false },
+  "action": { "default_title": "Open command palette" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "toggle-palette": {
+      "suggested_key": { "default": "Ctrl+Shift+K", "mac": "Command+T" },
+      "description": "Open the command palette"
+    }
+  },
+  "web_accessible_resources": [
+    { "resources": ["palette/index.html"], "matches": ["<all_urls>"] }
+  ]
+}

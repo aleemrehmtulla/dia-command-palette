@@ -1,0 +1,328 @@
+/* Flat surface, ink text, hairlines, one quiet accent. Every colour is a
+   light-dark() pair; which half applies follows the system unless the theme
+   setting pins it with data-theme. */
+
+:root {
+  color-scheme: light dark;
+
+  --surface: light-dark(#ffffff, #0d0f10);
+  --ink: light-dark(#101617, #eef1f1);
+  --ink-secondary: light-dark(rgba(16, 22, 23, 0.62), rgba(238, 241, 241, 0.66));
+  --ink-tertiary: light-dark(rgba(16, 22, 23, 0.42), rgba(238, 241, 241, 0.42));
+  --hairline: light-dark(rgba(16, 22, 23, 0.1), rgba(255, 255, 255, 0.09));
+  --fill: light-dark(#f2f3f3, rgba(255, 255, 255, 0.08));
+  --accent: light-dark(#003539, #86d6cb);
+  --scrim: light-dark(rgba(16, 22, 23, 0.16), rgba(0, 0, 0, 0.5));
+  --shadow: 0 0 0 1px light-dark(rgba(16, 22, 23, 0.08), rgba(255, 255, 255, 0.12)),
+    0 8px 20px light-dark(rgba(16, 22, 23, 0.08), rgba(0, 0, 0, 0.3)),
+    0 28px 80px light-dark(rgba(16, 22, 23, 0.22), rgba(0, 0, 0, 0.55));
+
+  --row-height: 42px;
+  --radius-panel: 14px;
+  --radius-row: 8px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 17vh;
+  background: var(--scrim);
+  color: var(--ink);
+  font: 400 14px/1.35 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  animation: fade 110ms ease-out;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- panel ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(660px, calc(100vw - 32px));
+  max-height: min(520px, 72vh);
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow);
+  animation: pop 130ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* ---------- search field ---------- */
+
+.search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.search__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-tertiary);
+}
+
+.search__field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.search__input,
+.search__completion {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.search__input {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  caret-color: var(--accent);
+}
+
+.search__input::placeholder {
+  color: var(--ink-tertiary);
+}
+
+/* Sits behind the input and lines its suggestion up after the typed text. */
+.search__completion {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: pre;
+  color: var(--ink-tertiary);
+  pointer-events: none;
+}
+
+.search__completion-typed {
+  visibility: hidden;
+}
+
+.search__completion .keycap {
+  flex: none;
+  margin-left: 10px;
+}
+
+/* ---------- results ---------- */
+
+.results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 8px 8px;
+  scroll-padding: 6px 0 8px;
+  overscroll-behavior: contain;
+}
+
+.results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.results::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border: 2px solid var(--surface);
+  border-radius: 4px;
+}
+
+.section {
+  padding: 10px 12px 4px;
+  color: var(--ink-tertiary);
+  font-size: 12px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--row-height);
+  padding: 0 12px;
+  border-radius: var(--radius-row);
+}
+
+.row--selected {
+  background: var(--fill);
+}
+
+.row__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-secondary);
+}
+
+.row__icon img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.row__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.row__title,
+.row__detail {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.row__title {
+  flex: 0 1 auto;
+}
+
+.row__title mark {
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.row__detail {
+  flex: 1 10 0;
+  color: var(--ink-tertiary);
+  font-size: 13px;
+}
+
+.row__hint {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  visibility: hidden;
+}
+
+.row--selected .row__hint {
+  visibility: visible;
+}
+
+/* ---------- keycaps and footer ---------- */
+
+.keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.keycap svg {
+  width: 12px;
+  height: 12px;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.footer__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer__hint .keycap:last-of-type {
+  margin-right: 3px;
+}
+
+/* ---------- fallback popup window ---------- */
+
+.mode-popup body {
+  padding: 0;
+  background: var(--surface);
+  animation: none;
+}
+
+.mode-popup .panel {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .panel {
+    animation: none;
+  }
+}

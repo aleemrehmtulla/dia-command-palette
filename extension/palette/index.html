@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dia Command Palette</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="panel" role="dialog" aria-label="Command palette">
+      <label class="search">
+        <span class="search__icon" id="search-icon" aria-hidden="true"></span>
+        <span class="search__field">
+          <span id="completion" class="search__completion" aria-hidden="true"></span>
+          <input
+            id="query"
+            class="search__input"
+            type="text"
+            placeholder="Search tabs or enter a URL"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="results"
+            aria-autocomplete="list"
+          />
+        </span>
+      </label>
+      <div id="results" class="results" role="listbox"></div>
+      <div id="footer" class="footer"></div>
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
